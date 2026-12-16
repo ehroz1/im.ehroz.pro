@@ -395,7 +395,7 @@ function casePage(id){
   </article>
   ${footer()}`;
   if(c.story) return `
-  <article class="cs sty" style="--eb:${row[3]}">${head}
+  <article class="cs sty"${im.th?` style="${im.th}"`:''}>${head}
     <figure class="wd hero">${pic(im,im.cover,c.t,'eager')}</figure>
     <div class="mt">${S.meta.map((m,k)=>'<div><span>'+m+'</span><b>'+c.meta[k]+'</b></div>').join('')}</div>
     ${c.p.map(p=>'<p class="bd">'+p+'</p>').join('')}

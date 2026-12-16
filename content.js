@@ -10,6 +10,7 @@ const ME = {
 /* Кейсы: id (адрес страницы), категория, значок, цвет. Тексты ниже в T.*.cs */
 const CASES = [
   ['edubridge','brand','Eb','#0a34f5'],
+  ['lacite','brand','Lc','#6f7a3a'],
   ['ehroz-pro','brand','EZ','#2340c8'],
   ['we-media','brand','WE','#111111'],
   ['campaigns','ads','Ad','#6a9c1f'],
@@ -25,7 +26,8 @@ const CASES = [
    Сама история кейса (главы и блоки) — в T.*.cs[id].story. */
 const CIMG = {
   'edubridge':{ dir:'img/edubridge/', cover:'hero', d:{"avatar":[2400,703],"construct":[2400,462],"feed":[900,1475],"g_check":[562,702],"g_cover":[563,702],"g_err":[557,699],"g_final":[557,699],"g_step":[562,702],"hero":[2400,1350],"m_desk":[2400,630],"m_travel":[2400,549],"m_wear":[2400,669],"mediakit":[1508,818],"motion":[2400,421],"o_stat":[2400,760],"p_deadl":[672,838],"p_fact":[668,838],"p_quote":[668,838],"p_webinar":[668,838],"patterns":[2400,817],"site_d":[2880,1800],"site_m":[780,1688],"type":[2400,923],"versions":[2400,1064]} },
-  'ehroz-pro':{ dir:'img/ehroz/', cover:'hero', d:{"aboutmac":[1600,1000],"f_custom":[1600,855],"f_modes":[1600,863],"foot":[2080,1696],"grid":[2080,2452],"grid2":[2080,2145],"hero":[2400,1500],"product":[2400,1500],"site_d":[2880,1800],"site_m":[780,1688],"spot":[1600,1000],"stats":[2080,866]} },
+  'lacite':{ dir:'img/lacite/', cover:'hero', pv:'pv', th:'--eb:#111;--qbg:#EEEEB0;--qfg:#111', d:{"col_a":[1027,1275],"col_b":[1024,1275],"hero":[2400,900],"lemons":[1024,875],"lightbox":[1024,1284],"pal_c":[1024,1284],"pal_s":[1024,1284],"pv":[1200,600],"sign":[1027,875],"store":[2142,1047],"type":[1024,1284]} },
+  'ehroz-pro':{ dir:'img/ehroz/', cover:'hero', th:'--eb:#2340c8', d:{"aboutmac":[1600,1000],"f_custom":[1600,855],"f_modes":[1600,863],"foot":[2080,1696],"grid":[2080,2452],"grid2":[2080,2145],"hero":[2400,1500],"product":[2400,1500],"site_d":[2880,1800],"site_m":[780,1688],"spot":[1600,1000],"stats":[2080,866]} },
 };
 
 const T = {
@@ -117,6 +119,23 @@ ru:{
       sw:[['Bridge Blue','#0A34F5','Действие и обложки'],['Ink','#121418','Текст и тёмные фоны'],['Paper','#F5F5F1','Фон'],['Sky Tint','#E6EBFF','Подложки'],['Sky','#9DB0FF','Истории'],['Coral','#FF5A36','Дедлайны'],['Lime','#C8F169','Гранты']],
       site:'Открыть сайт',
       res:[['75','страниц и 12 разделов брендбука'],['3','языка: русский, казахский, английский'],['1','система для соцсетей, сайта, B2B и офлайна']] },
+    'lacite':{ t:'Брендинг lacité', s:'Айдентика магазина парфюмерии и косметики', w:'Брендинг lacité', ws:'Логотип, палитра, шрифт и носители',
+      meta:['Дизайнер бренда','Айдентика, носители','2026','Готово'],
+      p:['lacité — магазин парфюмерии и косметики. Название идёт от французского la cité — «город», отсюда слоган бренда: «Город истинной красоты».','Я собрал айдентику: вордмарк, палитру, типографику и носители — вывеску, лайтбокс, витрину, упаковку и визитки.'],
+      quote:'Бренд держится на трёх вещах: бледно-лимонный цвет, строгий гротеск и много воздуха вокруг.',
+      story:[
+        ['ch','01','Имя вместо знака','У lacité нет отдельного символа — всё делает слово. Вордмарк набран строчными, единственная деталь — акцент над «é». На стене он читается издалека, а рядом с ним живёт главный образ бренда — лимон.'],
+        ['row',['sign','lemons'],'pair'],
+        ['ch','02','Цвет с местным именем','Основной цвет — Tajik Lemon, бледный лимонный #EEEEB0. Его поддерживают только чёрный и белый: так продукт на полке и лицо на фото остаются главными.'],
+        ['row',['pal_c','pal_s'],'pair'],
+        ['ch','03','Один шрифт на всё','ES Klarheit Grotesk — для логотипа, заголовков и текста. Широкие спокойные формы, плотный набор и крупный кегль делают постеры похожими на страницы модного журнала.'],
+        ['row',['type','lightbox'],'pair'],
+        ['ch','04','Витрина','Чёрная витрина с тонкой белой рамкой: слева — кампания, справа — логотип и часы работы. Белое на чёрном выделяет магазин среди соседей.'],
+        ['img','store','flat'],
+        ['ch','05','Упаковка и носители','Коробки и пакеты окрашены в Tajik Lemon, с чёрными ручками и логотипом. Визитки, постеры и экраны собраны по тем же правилам, поэтому бренд узнаётся в любом формате.'],
+        ['row',['col_a','col_b'],'pair'],
+      ],
+      res:[['3','цвета: Tajik Lemon, чёрный и белый'],['1','шрифт — ES Klarheit Grotesk'],['6','носителей: вывеска, лайтбокс, витрина, коробки, пакеты, визитки']] },
     'ehroz-pro':{ t:'Сайт ehroz.pro', s:'Сайт-мастерская для 14 моих приложений: дизайн и код', w:'Сайт ehroz.pro', ws:'Каталог приложений, страницы продуктов и заказ сайтов, 2026',
       meta:['Дизайн и разработка','Сайт, UI, айдентика','2026','Запущен'],
       p:['ehroz.pro — мой собственный сайт. На нём живут небольшие приложения для macOS, Windows, веба и браузера, которые я придумал, нарисовал и написал сам: конвертеры, сжатие картинок, автосубтитры, расшифровка речи и утилиты для Mac.','Задача была показать 14 очень разных продуктов как одну мастерскую, а не набор ссылок, и сделать так, чтобы с того же сайта можно было заказать разработку. Дизайн, тексты и код — от логотипа до релиза.'],
@@ -278,6 +297,23 @@ en:{
       sw:[['Bridge Blue','#0A34F5','Action and covers'],['Ink','#121418','Text and dark'],['Paper','#F5F5F1','Background'],['Sky Tint','#E6EBFF','Panels'],['Sky','#9DB0FF','Stories'],['Coral','#FF5A36','Deadlines'],['Lime','#C8F169','Scholarships']],
       site:'Open the website',
       res:[['75','pages, 12 brand book sections'],['3','languages: Russian, Kazakh, English'],['1','system for social, web, B2B and offline']] },
+    'lacite':{ t:'lacité branding', s:'Identity for a perfume and cosmetics store', w:'lacité branding', ws:'Logo, palette, typeface and applications',
+      meta:['Brand designer','Identity, applications','2026','Done'],
+      p:['lacité is a perfume and cosmetics store. The name comes from the French la cité — “the city”, hence the brand line: “The city of true beauty”.','I built the identity: wordmark, palette, typography and applications — sign, lightbox, storefront, packaging and business cards.'],
+      quote:'The brand rests on three things: a pale lemon color, a strict grotesque and plenty of air around it.',
+      story:[
+        ['ch','01','A name instead of a symbol','lacité has no separate mark — the word does all the work. The wordmark is set in lowercase, the only detail is the accent over “é”. It reads from a distance on a wall, and next to it lives the brand’s key image — the lemon.'],
+        ['row',['sign','lemons'],'pair'],
+        ['ch','02','A color with a local name','The primary color is Tajik Lemon, a pale lemon #EEEEB0. Only black and white support it, so the product on the shelf and the face in the photo stay in focus.'],
+        ['row',['pal_c','pal_s'],'pair'],
+        ['ch','03','One typeface for everything','ES Klarheit Grotesk for the logo, headlines and text. Wide calm shapes, tight setting and large sizes make the posters feel like fashion magazine pages.'],
+        ['row',['type','lightbox'],'pair'],
+        ['ch','04','The storefront','A black storefront with a thin white frame: the campaign on the left, the logo and opening hours on the right. White on black makes the store stand out from its neighbours.'],
+        ['img','store','flat'],
+        ['ch','05','Packaging and applications','Boxes and bags come in Tajik Lemon with black handles and the logo. Business cards, posters and screens follow the same rules, so the brand is recognizable in any format.'],
+        ['row',['col_a','col_b'],'pair'],
+      ],
+      res:[['3','colors: Tajik Lemon, black and white'],['1','typeface — ES Klarheit Grotesk'],['6','applications: sign, lightbox, storefront, boxes, bags, business cards']] },
     'ehroz-pro':{ t:'ehroz.pro website', s:'A workshop website for 14 of my apps: design and code', w:'ehroz.pro website', ws:'App catalog, product pages and web design orders, 2026',
       meta:['Design & development','Website, UI, identity','2026','Live'],
       p:['ehroz.pro is my own website. It’s home to small apps for macOS, Windows, the web and the browser that I came up with, designed and built myself: converters, image compression, auto-subtitles, speech transcription and Mac utilities.','The goal was to present 14 very different products as one workshop rather than a pile of links, and to let people order a website from the same place. Design, copy and code — from the logo to the release.'],
