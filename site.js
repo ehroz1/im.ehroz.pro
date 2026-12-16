@@ -368,8 +368,10 @@ function contact(){
 ========================================================= */
 /* картинка кейса: размеры из CIMG.d, чтобы страница не прыгала при загрузке */
 function pic(im,n,alt,load,cls){
-  const d=im.d[n]||[16,9];
-  return `<img${cls?` class="${cls}"`:''} src="${im.dir+n}.webp" width="${d[0]}" height="${d[1]}" alt="${alt||''}" decoding="async"${load==='eager'?' fetchpriority="high"':' loading="lazy"'}>`;
+  const d=im.d[n]||[16,9], m=im.d[n+'_m'];
+  const img=`<img${cls?` class="${cls}"`:''} src="${im.dir+n}.webp" width="${d[0]}" height="${d[1]}" alt="${alt||''}" decoding="async"${load==='eager'?' fetchpriority="high"':' loading="lazy"'}>`;
+  /* есть вариант name_m — на телефоне показываем его (окна стопкой вместо ряда) */
+  return m?`<picture><source media="(max-width:720px)" srcset="${im.dir+n}_m.webp" width="${m[0]}" height="${m[1]}">${img}</picture>`:img;
 }
 function storyBlock(b,c,im){
   const k=b[0];
