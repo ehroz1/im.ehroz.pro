@@ -9,6 +9,7 @@ const ME = {
 
 /* Кейсы: id (адрес страницы), категория, значок, цвет. Тексты ниже в T.*.cs */
 const CASES = [
+  ['edubridge','brand','Eb','#0a34f5'],
   ['we-media','brand','WE','#111111'],
   ['campaigns','ads','Ad','#6a9c1f'],
   ['magazines','print','Mg','#d4541c'],
@@ -18,6 +19,13 @@ const CASES = [
   ['orzu','print','Or','#9a3412'],
   ['ai-retouch','ads','AI','#1d1d1f'],
 ];
+
+/* Картинки кейсов: обложка (превью в «Работах» и первый кадр кейса) и галерея.
+   Подписи к галерее — в T.*.cs[id].gc, в том же порядке. */
+const CIMG = {
+  'edubridge':{ dir:'img/edubridge/', w:2000, h:1125, cover:'cover',
+    g:['logo','versions','color','type','arc','motion','feed','templates','stories','telegram','mediakit','merch','merch2','events'] },
+};
 
 const T = {
 ru:{
@@ -72,8 +80,22 @@ ru:{
   contact:{ tg:{ b1:'Привет! Это Эхроз', b2:'Расскажите о задаче, отвечу в течение дня', st:'в сети', btn:'Написать в Telegram' },
     ml:{ to:'Кому', subj:'Давайте поговорим', ph:'Расскажите о задаче', sl:'Тема', bl:'Сообщение', btn:'Написать на почту' } },
   wip:{ h:'Страница не найдена', p:'Такой страницы нет. Вернитесь на главную.', a:'На главную' },
-  csl:{ back:'Работы', meta:['Роль','Формат','Год','Статус'], task:'Задача', did:'Что я сделал', res:'Результат', next:'Следующий кейс', soon:'Мокапы и примеры скоро появятся' },
+  csl:{ back:'Работы', meta:['Роль','Формат','Год','Статус'], gal:'Из брендбука', task:'Задача', did:'Что я сделал', res:'Результат', next:'Следующий кейс', soon:'Мокапы и примеры скоро появятся' },
   cs:{
+    'edubridge':{ t:'Брендинг edubridge', s:'Брендбук медиаплатформы о поступлении в зарубежные вузы', w:'Брендинг edubridge', ws:'Логотип, стиль и брендбук на 75 страниц, 2026',
+      meta:['Дизайнер бренда','Брендинг и брендбук','2026','Готово'],
+      p:['Educational Bridge — медиа о международном образовании для школьников, студентов и родителей из Центральной Азии. Здесь рассказывают о вузах, грантах и поступлении, а университеты получают доступ к мотивированной аудитории.','Бренду нужно было отличаться от агентств по поступлению: edubridge не продаёт пакет услуг, а даёт проверенные факты и реальные истории, чтобы человек принял решение сам.'],
+      task:'Собрать бренд с нуля: платформу, логотип и визуальный язык, который одинаково работает в Instagram, Telegram, на сайте, в материалах для вузов и на ярмарках образования.',
+      did:['Бренд-платформа: позиционирование, ценности для читателей и партнёров, обещание, слоганы на трёх языках и четыре персоны аудитории',
+           'Логотип: вордмарк с дугой-мостом над «br», версии для светлого, синего и тёмного фона, аватар, фавикон и правила ко-брендинга с вузами',
+           'Цвет: Bridge Blue и Ink плюс 10 вспомогательных цветов, цветовое кодирование рубрик и проверка контраста по WCAG',
+           'Типографика: пара Unbounded и Onest с поддержкой казахской кириллицы и таблица кеглей для каждого канала',
+           'Графический язык: дуга как паттерн, рамка и разделитель, анимация «Переход», модульная сетка, иконки и инфографика',
+           'Фотостиль и Tone of Voice: отбор и обработка фото, словарь, примеры «правильно и неправильно», правила для чувствительных тем',
+           'Шаблоны для Instagram, Stories, Reels, Telegram, YouTube, рассылки и сайта, медиа-кит и ко-брендинговые публикации для вузов',
+           'Мерч-коллекция «В пути», стенд для выставок, визитки, бланк и чек-лист проверки публикации'],
+      res:[['75','страниц и 12 разделов брендбука'],['3','языка: русский, казахский и английский'],['1','система для соцсетей, сайта, B2B и офлайна']],
+      gc:['Конструкция логотипа: дуга-мост над «br»','Версии логотипа для разных фонов','Основные цвета: Bridge Blue и Ink','Шрифтовая пара Unbounded и Onest','Дуга как самостоятельный графический элемент','Анимация «Переход»','Концепция ленты Instagram: «доска вылетов»','Шаблоны постов: новость и история студента','Шаблоны Stories','Оформление Telegram-канала','Медиа-кит для университетов','Мерч: худи и футболки','Шопер, обложка для паспорта, багажная бирка','Стенд для ярмарок вузов'] },
     'we-media':{ t:'Визуальный стиль медиа', s:'Единый бренд WE project media: онлайн, печать и видео', w:'Визуальный стиль медиа', ws:'WE project media: онлайн, печать, видео, 2023–2026',
       meta:['Старший дизайнер','Брендинг, онлайн и печать','2023–2026','В работе'],
       p:['WE project media выпускает контент сразу в нескольких форматах: соцсети, сайты, печать и видео. Каждый формат жил своей жизнью, и бренд выглядел по-разному.','Моя задача — держать визуальный стиль единым, чтобы аудитория узнавала медиа в любом канале.'],
@@ -176,8 +198,22 @@ en:{
   contact:{ tg:{ b1:'Hi! It’s Ehroz', b2:'Tell me about the task, I’ll reply within a day', st:'online', btn:'Message on Telegram' },
     ml:{ to:'To', subj:'Let’s talk', ph:'Tell me about the task', sl:'Subject', bl:'Message', btn:'Send an email' } },
   wip:{ h:'Page not found', p:'This page doesn’t exist. Head back home.', a:'Home' },
-  csl:{ back:'Work', meta:['Role','Format','Year','Status'], task:'Task', did:'What I did', res:'Result', next:'Next case', soon:'Mockups and examples coming soon' },
+  csl:{ back:'Work', meta:['Role','Format','Year','Status'], gal:'From the brand book', task:'Task', did:'What I did', res:'Result', next:'Next case', soon:'Mockups and examples coming soon' },
   cs:{
+    'edubridge':{ t:'edubridge branding', s:'Brand book for a media platform about studying abroad', w:'edubridge branding', ws:'Logo, identity and a 75-page brand book, 2026',
+      meta:['Brand designer','Branding & brand book','2026','Done'],
+      p:['Educational Bridge is a media outlet about international education for school students, university students and parents in Central Asia. It covers universities, scholarships and admissions, and gives universities access to a motivated audience.','The brand had to stand apart from admissions agencies: edubridge doesn’t sell a service package: it gives verified facts and real stories so people can make the call themselves.'],
+      task:'Build the brand from scratch: a platform, a logo and a visual language that works the same on Instagram, Telegram, the website, university materials and education fairs.',
+      did:['Brand platform: positioning, values for readers and partners, a promise, slogans in three languages and four audience personas',
+           'Logo: a wordmark with a bridge arc over “br”, versions for light, blue and dark backgrounds, avatar, favicon and co-branding rules for universities',
+           'Color: Bridge Blue and Ink plus 10 supporting colors, color-coded rubrics and WCAG contrast checks',
+           'Typography: Unbounded and Onest with Kazakh Cyrillic support, and a type scale for every channel',
+           'Graphic language: the arc as a pattern, frame and divider, the “Transition” animation, a modular grid, icons and infographics',
+           'Photo style and tone of voice: photo selection and editing, a glossary, do’s and don’ts, rules for sensitive topics',
+           'Templates for Instagram, Stories, Reels, Telegram, YouTube, newsletter and website, plus a media kit and co-branded posts for universities',
+           'The “On the way” merch collection, an exhibition stand, business cards, letterhead and a brand compliance checklist'],
+      res:[['75','pages, 12 brand book sections'],['3','languages: Russian, Kazakh, English'],['1','system for social, web, B2B and offline']],
+      gc:['Logo construction: a bridge arc over “br”','Logo versions for different backgrounds','Primary colors: Bridge Blue and Ink','Unbounded and Onest type pair','The arc as a standalone graphic element','The “Transition” animation','Instagram feed concept: a departures board','Post templates: news and student story','Stories templates','Telegram channel design','Media kit for universities','Merch: hoodies and T-shirts','Tote bag, passport cover, luggage tag','Stand for university fairs'] },
     'we-media':{ t:'Media visual identity', s:'One WE project media brand across online, print and video', w:'Media visual identity', ws:'WE project media: online, print, video, 2023–2026',
       meta:['Senior designer','Branding, online & print','2023–2026','Ongoing'],
       p:['WE project media publishes in many formats at once: socials, websites, print and video. Each format lived its own life, and the brand looked different everywhere.','My job is to keep the visual identity consistent so the audience recognizes the media in any channel.'],

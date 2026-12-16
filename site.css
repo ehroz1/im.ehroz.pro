@@ -449,6 +449,8 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
 .wc:hover .pv{transform:translateY(-8px)}
 .pv .bg{width:clamp(64px,6.4vw,96px);aspect-ratio:1;border-radius:22%;display:grid;place-items:center;color:#fff;font-size:clamp(22px,2.2vw,34px);font-weight:700;letter-spacing:-.04em}
 .pv .sn{font-size:12px;color:#9a9aa0;border:1px solid #e2e2e6;border-radius:999px;padding:4px 10px}
+.pv.im{display:block;overflow:hidden;background:#fff}
+.pv.im img{width:100%;height:100%;object-fit:cover;object-position:left top}
 
 /* ---------- contact ---------- */
 .ctb{grid-auto-rows:minmax(var(--u),auto)}
@@ -494,6 +496,10 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
 .cs .mock{aspect-ratio:16/9;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 24px 48px -32px rgba(0,0,0,.35);display:grid;place-items:center;text-align:center;gap:14px;align-content:center}
 .cs .mock .bg{width:96px;aspect-ratio:1;border-radius:22%;display:grid;place-items:center;color:#fff;font-size:34px;font-weight:700;letter-spacing:-.04em}
 .cs .mock .sn{font-size:13px;color:#9a9aa0;border:1px solid #e2e2e6;border-radius:999px;padding:5px 12px}
+.cs .shot{width:100%;height:auto;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 24px 48px -32px rgba(0,0,0,.35)}
+.cs .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.cs .gal figure:first-child,.cs .gal figure:last-child:nth-child(even){grid-column:1/-1}
+.cs .gal figcaption{font-size:14px;color:var(--mut);line-height:1.4;margin:12px 4px 4px}
 .cs .res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
 .cs .res div{background:var(--tile);border-radius:20px;padding:22px}
 .cs .res b{display:block;font-size:34px;font-weight:600;letter-spacing:-.04em}
@@ -594,6 +600,8 @@ footer a{color:#6e6e73}
   .cs h2{margin-top:56px}
   .cs .res{grid-template-columns:1fr}
   .cs .stg{width:calc(100vw - 24px);padding:12px;border-radius:24px}
+  .cs .shot{border-radius:14px}
+  .cs .gal{grid-template-columns:1fr;gap:16px}
   .cmp{margin-right:0}
 }
 @media(max-width:360px){.pill a{padding:0 9px;font-size:13.5px}}

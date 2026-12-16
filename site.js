@@ -317,7 +317,9 @@ function work(){
   return `<div class="wk">${CASES.map(([id,,ic,col])=>{
     const c=L.cs[id];
     return '<a class="t wc" href="'+id+'" style="--i:'+n()+'"><div class="hd2"><div><h2>'+c.t+'</h2><p>'+c.s+'</p></div>'+
-      '<span class="arr">'+ARR+'</span></div><div class="pv"><span class="bg" style="background:'+col+'">'+ic+'</span><span class="sn">'+L.work.soon+'</span></div></a>';
+      '<span class="arr">'+ARR+'</span></div>'+(CIMG[id]
+        ? '<div class="pv im"><img src="'+CIMG[id].dir+CIMG[id].cover+'.webp" width="'+CIMG[id].w+'" height="'+CIMG[id].h+'" alt="" loading="lazy" decoding="async"></div></a>'
+        : '<div class="pv"><span class="bg" style="background:'+col+'">'+ic+'</span><span class="sn">'+L.work.soon+'</span></div></a>');
   }).join('')}</div>
   ${footer()}`;
 }
@@ -365,7 +367,7 @@ function contact(){
    Страница кейса
 ========================================================= */
 function casePage(id){
-  const c=L.cs[id], S=L.csl, row=CASES.find(x=>x[0]===id);
+  const c=L.cs[id], S=L.csl, row=CASES.find(x=>x[0]===id), im=CIMG[id];
   const nx=CASES[(IDS.indexOf(id)+1)%CASES.length][0];
   return `
   <article class="cs">
@@ -374,11 +376,15 @@ function casePage(id){
     <p class="sub">${c.s}</p>
     <div class="mt">${S.meta.map((m,k)=>'<div><span>'+m+'</span><b>'+c.meta[k]+'</b></div>').join('')}</div>
     ${c.p.map(p=>'<p class="bd">'+p+'</p>').join('')}
-    <div class="stg"><div class="mock"><span class="bg" style="background:${row[3]}">${row[2]}</span><span class="sn">${S.soon}</span></div></div>
+    <div class="stg">${im
+      ? `<img class="shot" src="${im.dir+im.cover}.webp" width="${im.w}" height="${im.h}" alt="${c.t}" decoding="async" fetchpriority="high">`
+      : `<div class="mock"><span class="bg" style="background:${row[3]}">${row[2]}</span><span class="sn">${S.soon}</span></div>`}</div>
     <h2>${S.task}</h2>
     <p class="bd">${c.task}</p>
     <h2>${S.did}</h2>
     <ul class="ms">${c.did.map(x=>'<li>'+x+'</li>').join('')}</ul>
+    ${im&&im.g ? `<h2>${S.gal}</h2>
+    <div class="stg gal">${im.g.map((f,k)=>`<figure><img class="shot" src="${im.dir+f}.webp" width="${im.w}" height="${im.h}" alt="${c.gc[k]}" loading="lazy" decoding="async"><figcaption>${c.gc[k]}</figcaption></figure>`).join('')}</div>` : ''}
     <h2>${S.res}</h2>
     <div class="res">${c.res.map(r=>'<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('')}</div>
     <a class="nx" href="${nx}"><div><small>${S.next}</small><b>${L.cs[nx].t}</b></div><span class="arr2">${ARRR}</span></a>
