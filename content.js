@@ -23,7 +23,7 @@ const CASES = [
 /* Картинки кейсов: cover — первый кадр кейса, pv — превью в «Работах», d — размеры файлов.
    Сама история кейса (главы и блоки) — в T.*.cs[id].story. */
 const CIMG = {
-  'edubridge':{ dir:'img/edubridge/', cover:'hero', d:{"avatar":[2400,703],"construct":[2400,462],"feed":[900,1475],"g_check":[562,702],"g_cover":[563,702],"g_err":[557,699],"g_final":[557,699],"g_step":[562,702],"hero":[2400,1350],"m_desk":[2400,630],"m_travel":[2400,549],"m_wear":[2400,669],"mediakit":[1508,818],"motion":[2400,421],"o_stat":[2400,760],"p_deadl":[672,838],"p_fact":[668,838],"p_quote":[668,838],"p_webinar":[668,838],"patterns":[2400,817],"site_d":[2880,1800],"site_m":[780,1688],"type":[2400,923],"versions":[2400,1064]} },
+  'edubridge':{ dir:'img/edubridge/', cover:'hero', d:{"avatar":[2400,703],"construct":[2400,462],"feed":[900,1475],"g_check":[562,702],"g_cover":[563,702],"g_err":[557,699],"g_final":[557,699],"g_step":[562,702],"hero":[2400,1350],"m_wear":[2400,669],"mediakit":[1508,818],"motion":[2400,421],"p_deadl":[672,838],"p_fact":[668,838],"p_quote":[668,838],"p_webinar":[668,838],"patterns":[2400,817],"ph_blue":[1600,2001],"ph_class":[1600,2001],"ph_pins":[2000,1333],"ph_stat":[2400,1600],"ph_tag":[1600,2001],"ph_tote":[1600,2001],"site_d":[2880,1800],"site_m":[780,1688],"type":[2400,923],"versions":[2400,1064]} },
 };
 
 const T = {
@@ -106,10 +106,11 @@ ru:{
         ['site','https://edubridge.media/'],
         ['ch','08','Мерч, который носят','Мерч отмечает этапы пути: подал заявку, получил оффер, улетел. Большого логотипа нет — бренд узнаётся по дуге и коротким фразам.'],
         ['img','m_wear','frm pan'],
-        ['img','m_travel','frm pan'],
-        ['img','m_desk','frm pan'],
+        ['row',['ph_class','ph_blue'],'duo'],
+        ['row',['ph_tote','ph_tag'],'duo'],
+        ['img','ph_pins','bl'],
         ['ch','09','Деловой контур','Визитки, бланк и email-подпись держатся на тех же правилах: синяя плоскость, одна дуга, Onest для текста. Медиа-кит говорит с вузами-партнёрами тем же языком, что лента — со студентами.'],
-        ['img','o_stat','frm pan'],
+        ['img','ph_stat','bl'],
         ['img','mediakit','flat'],
       ],
       sw:[['Bridge Blue','#0A34F5','Действие и обложки'],['Ink','#121418','Текст и тёмные фоны'],['Paper','#F5F5F1','Фон'],['Sky Tint','#E6EBFF','Подложки'],['Sky','#9DB0FF','Истории'],['Coral','#FF5A36','Дедлайны'],['Lime','#C8F169','Гранты']],
@@ -244,10 +245,11 @@ en:{
         ['site','https://edubridge.media/'],
         ['ch','08','Merch people actually wear','The merch marks milestones: applied, got an offer, flew out. No big logo — the brand is recognized by the arc and short phrases.'],
         ['img','m_wear','frm pan'],
-        ['img','m_travel','frm pan'],
-        ['img','m_desk','frm pan'],
+        ['row',['ph_class','ph_blue'],'duo'],
+        ['row',['ph_tote','ph_tag'],'duo'],
+        ['img','ph_pins','bl'],
         ['ch','09','The business side','Business cards, letterhead and the email signature follow the same rules: a blue field, one arc, Onest for text. The media kit speaks to partner universities in the same language the feed uses with students.'],
-        ['img','o_stat','frm pan'],
+        ['img','ph_stat','bl'],
         ['img','mediakit','flat'],
       ],
       sw:[['Bridge Blue','#0A34F5','Action and covers'],['Ink','#121418','Text and dark'],['Paper','#F5F5F1','Background'],['Sky Tint','#E6EBFF','Panels'],['Sky','#9DB0FF','Stories'],['Coral','#FF5A36','Deadlines'],['Lime','#C8F169','Scholarships']],
