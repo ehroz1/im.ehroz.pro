@@ -397,14 +397,14 @@ function casePage(id){
   if(c.story) return `
   <article class="cs sty"${im.th?` style="${im.th}"`:''}>${head}
     <figure class="wd hero">${pic(im,im.cover,c.t,'eager')}</figure>
-    <div class="mt">${S.meta.map((m,k)=>'<div><span>'+m+'</span><b>'+c.meta[k]+'</b></div>').join('')}</div>
+    <div class="mt">${S.meta.map((m,k)=>c.meta[k]?'<div><span>'+m+'</span><b>'+c.meta[k]+'</b></div>':'').join('')}</div>
     ${c.p.map(p=>'<p class="bd">'+p+'</p>').join('')}
     <blockquote class="wd qt">${c.quote}</blockquote>
     ${c.story.map(b=>storyBlock(b,c,im)).join('\n    ')}
     ${tail}`;
   return `
   <article class="cs">${head}
-    <div class="mt">${S.meta.map((m,k)=>'<div><span>'+m+'</span><b>'+c.meta[k]+'</b></div>').join('')}</div>
+    <div class="mt">${S.meta.map((m,k)=>c.meta[k]?'<div><span>'+m+'</span><b>'+c.meta[k]+'</b></div>':'').join('')}</div>
     ${c.p.map(p=>'<p class="bd">'+p+'</p>').join('')}
     <div class="stg"><div class="mock"><span class="bg" style="background:${row[3]}">${row[2]}</span><span class="sn">${S.soon}</span></div></div>
     <h2>${S.task}</h2>

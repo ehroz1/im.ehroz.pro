@@ -120,7 +120,7 @@ ru:{
       site:'Открыть сайт',
       res:[['75','страниц и 12 разделов брендбука'],['3','языка: русский, казахский, английский'],['1','система для соцсетей, сайта, B2B и офлайна']] },
     'lacite':{ t:'Брендинг lacité', s:'Айдентика магазина парфюмерии и косметики', w:'Брендинг lacité', ws:'Логотип, палитра, шрифт и носители',
-      meta:['Дизайнер бренда','Айдентика, носители','2026','Готово'],
+      meta:['Дизайнер бренда','Айдентика, носители','','Готово'],
       p:['lacité — магазин парфюмерии и косметики. Название идёт от французского la cité — «город», отсюда слоган бренда: «Город истинной красоты».','Я собрал айдентику: вордмарк, палитру, типографику и носители — вывеску, лайтбокс, витрину, упаковку и визитки.'],
       quote:'Бренд держится на трёх вещах: бледно-лимонный цвет, строгий гротеск и много воздуха вокруг.',
       story:[
@@ -298,7 +298,7 @@ en:{
       site:'Open the website',
       res:[['75','pages, 12 brand book sections'],['3','languages: Russian, Kazakh, English'],['1','system for social, web, B2B and offline']] },
     'lacite':{ t:'lacité branding', s:'Identity for a perfume and cosmetics store', w:'lacité branding', ws:'Logo, palette, typeface and applications',
-      meta:['Brand designer','Identity, applications','2026','Done'],
+      meta:['Brand designer','Identity, applications','','Done'],
       p:['lacité is a perfume and cosmetics store. The name comes from the French la cité — “the city”, hence the brand line: “The city of true beauty”.','I built the identity: wordmark, palette, typography and applications — sign, lightbox, storefront, packaging and business cards.'],
       quote:'The brand rests on three things: a pale lemon color, a strict grotesque and plenty of air around it.',
       story:[
