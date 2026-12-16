@@ -23,6 +23,16 @@ const CASES = [
   ['ai-retouch','ads','AI','#1d1d1f'],
 ];
 
+/* Логотипы вместо букв в значках кейсов: bg — фон плитки (иначе цвет из CASES), fg — цвет знака, svg — содержимое viewBox 0 0 48 48.
+   Кейс без записи показывает буквы из CASES. */
+const ARC='<path d="M9.5 29.5a15 15 0 0 1 29 0h-7a8.5 8.5 0 0 0-15 0z"/>';
+const LOGO = {
+  'edubridge':{ svg:ARC },
+  'edubridge-web':{ svg:ARC },
+  'lacite':{ bg:'#eeeeb0', fg:'#000', svg:'<text x="24" y="28.5" text-anchor="middle" font-size="12.5" font-weight="500" letter-spacing="-.4">lacité</text>' },
+  'ehroz-pro':{ bg:'#111', svg:'<rect x="7" y="17" width="34" height="14" rx="2.5" fill="#7c8cff"/><text x="24" y="28" text-anchor="middle" font-size="11" font-weight="800" letter-spacing=".3" fill="#111">.PRO</text>' },
+};
+
 /* Картинки кейсов: cover — первый кадр кейса, pv — превью в «Работах», d — размеры файлов.
    Сама история кейса (главы и блоки) — в T.*.cs[id].story. */
 const CIMG = {
