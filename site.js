@@ -82,11 +82,11 @@ function tgScreen(){
     <div class="sb">9:41<i>●●● ▮</i></div>
     <div class="tgh"><span class="bk">‹</span><span class="av2">WE</span><div><b>WE Media Bot</b><small>${ru?'бот':'bot'}</small></div></div>
     <div class="tgc">
-      <div class="bb">${ru?'Привет! Это бот WE project media 👋':'Hi! This is the WE project media bot 👋'}</div>
+      <div class="bar">${ru?'Привет! Это бот WE project media 👋':'Hi! This is the WE project media bot 👋'}</div>
       <div class="bb card"><div class="cov2"><small>${ru?'НОВЫЙ ВЫПУСК':'NEW ISSUE'}</small><b>${ru?'Дизайн,<br>который<br>работает':'Design<br>that<br>works'}</b></div><p>${ru?'Свежий номер уже в канале':'The new issue is in the channel'}</p></div>
       <div class="kb"><span>📰 ${ru?'Новости':'News'}</span><span>🎬 ${ru?'Видео':'Video'}</span><span>📢 ${ru?'Реклама':'Ads'}</span><span>💬 ${ru?'Связь':'Contact'}</span></div>
       <div class="bb me">📢 ${ru?'Реклама':'Ads'}</div>
-      <div class="bb">${ru?'Отправьте бриф — дизайнер ответит за час.':'Send a brief — a designer replies within an hour.'}</div>
+      <div class="bar">${ru?'Отправьте бриф — дизайнер ответит за час.':'Send a brief — a designer replies within an hour.'}</div>
     </div>
     <div class="tgi"><span>${ru?'Сообщение':'Message'}</span><i></i></div>
   </div>`;
@@ -318,7 +318,7 @@ function work(){
     const c=L.cs[id];
     return '<a class="t wc" href="'+id+'" style="--i:'+n()+'"><div class="hd2"><div><h2>'+c.t+'</h2><p>'+c.s+'</p></div>'+
       '<span class="arr">'+ARR+'</span></div>'+(CIMG[id]
-        ? '<div class="pv im"><img src="'+CIMG[id].dir+CIMG[id].cover+'.webp" width="'+CIMG[id].w+'" height="'+CIMG[id].h+'" alt="" loading="lazy" decoding="async"></div></a>'
+        ? '<div class="pv im">'+pic(CIMG[id],CIMG[id].pv||CIMG[id].cover,'','lazy')+'</div></a>'
         : '<div class="pv"><span class="bg" style="background:'+col+'">'+ic+'</span><span class="sn">'+L.work.soon+'</span></div></a>');
   }).join('')}</div>
   ${footer()}`;
@@ -366,30 +366,52 @@ function contact(){
 /* =========================================================
    Страница кейса
 ========================================================= */
+/* картинка кейса: размеры из CIMG.d, чтобы страница не прыгала при загрузке */
+function pic(im,n,alt,load,cls){
+  const d=im.d[n]||[16,9];
+  return `<img${cls?` class="${cls}"`:''} src="${im.dir+n}.webp" width="${d[0]}" height="${d[1]}" alt="${alt||''}" decoding="async"${load==='eager'?' fetchpriority="high"':' loading="lazy"'}>`;
+}
+function storyBlock(b,c,im){
+  const k=b[0];
+  if(k==='ch') return `<header class="ch"><span class="no">${b[1]}</span><h2>${b[2]}</h2><p>${b[3]}</p></header>`;
+  if(k==='img') return `<figure class="wd fr ${b[2]}">${pic(im,b[1],'')}</figure>`;
+  if(k==='row') return `<div class="wd rw ${b[2]}">${b[1].map(n=>`<figure class="fr">${pic(im,n,'')}</figure>`).join('')}</div>`;
+  if(k==='sw') return `<div class="wd swt">${c.sw.map(([n,h,r],i)=>`<div class="sc${i<2?' big':''}" style="--c:${h}"><span class="nm">${n}</span><span class="hx">${h}</span><span class="rl">${r}</span></div>`).join('')}</div>`;
+  if(k==='feed') return `<div class="wd fd"><figure class="fr">${pic(im,b[1],'')}</figure><ul>${b[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  if(k==='site') return `<div class="wd st"><div class="br"><div class="bar"><i></i><i></i><i></i><span>${b[1].replace(/^https?:\/\/|\/$/g,'')}</span></div>${pic(im,'site_d','')}</div><div class="phn">${pic(im,'site_m','')}</div><a class="lnk" href="${b[1]}" target="_blank" rel="noopener">${c.site} ${ARR.replace('<svg','<svg width="12" height="12"')}</a></div>`;
+  return '';
+}
 function casePage(id){
   const c=L.cs[id], S=L.csl, row=CASES.find(x=>x[0]===id), im=CIMG[id];
   const nx=CASES[(IDS.indexOf(id)+1)%CASES.length][0];
-  return `
-  <article class="cs">
+  const head=`
     <a class="back" href="work">${ARL}${S.back}</a>
     <h1>${c.t}</h1>
-    <p class="sub">${c.s}</p>
-    <div class="mt">${S.meta.map((m,k)=>'<div><span>'+m+'</span><b>'+c.meta[k]+'</b></div>').join('')}</div>
-    ${c.p.map(p=>'<p class="bd">'+p+'</p>').join('')}
-    <div class="stg">${im
-      ? `<img class="shot" src="${im.dir+im.cover}.webp" width="${im.w}" height="${im.h}" alt="${c.t}" decoding="async" fetchpriority="high">`
-      : `<div class="mock"><span class="bg" style="background:${row[3]}">${row[2]}</span><span class="sn">${S.soon}</span></div>`}</div>
-    <h2>${S.task}</h2>
-    <p class="bd">${c.task}</p>
-    <h2>${S.did}</h2>
-    <ul class="ms">${c.did.map(x=>'<li>'+x+'</li>').join('')}</ul>
-    ${im&&im.g ? `<h2>${S.gal}</h2>
-    <div class="stg gal">${im.g.map((f,k)=>`<figure><img class="shot" src="${im.dir+f}.webp" width="${im.w}" height="${im.h}" alt="${c.gc[k]}" loading="lazy" decoding="async"><figcaption>${c.gc[k]}</figcaption></figure>`).join('')}</div>` : ''}
+    <p class="sub">${c.s}</p>`;
+  const tail=`
     <h2>${S.res}</h2>
     <div class="res">${c.res.map(r=>'<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('')}</div>
     <a class="nx" href="${nx}"><div><small>${S.next}</small><b>${L.cs[nx].t}</b></div><span class="arr2">${ARRR}</span></a>
   </article>
   ${footer()}`;
+  if(c.story) return `
+  <article class="cs sty">${head}
+    <figure class="wd hero">${pic(im,im.cover,c.t,'eager')}</figure>
+    <div class="mt">${S.meta.map((m,k)=>'<div><span>'+m+'</span><b>'+c.meta[k]+'</b></div>').join('')}</div>
+    ${c.p.map(p=>'<p class="bd">'+p+'</p>').join('')}
+    <blockquote class="wd qt">${c.quote}</blockquote>
+    ${c.story.map(b=>storyBlock(b,c,im)).join('\n    ')}
+    ${tail}`;
+  return `
+  <article class="cs">${head}
+    <div class="mt">${S.meta.map((m,k)=>'<div><span>'+m+'</span><b>'+c.meta[k]+'</b></div>').join('')}</div>
+    ${c.p.map(p=>'<p class="bd">'+p+'</p>').join('')}
+    <div class="stg"><div class="mock"><span class="bg" style="background:${row[3]}">${row[2]}</span><span class="sn">${S.soon}</span></div></div>
+    <h2>${S.task}</h2>
+    <p class="bd">${c.task}</p>
+    <h2>${S.did}</h2>
+    <ul class="ms">${c.did.map(x=>'<li>'+x+'</li>').join('')}</ul>
+    ${tail}`;
 }
 
 function wip(){
