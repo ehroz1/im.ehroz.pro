@@ -62,6 +62,9 @@ const later=(fn,ms)=>{const id=setTimeout(fn,ms);timers.push(id);return id;};
 const clearTimers=()=>{timers.forEach(clearTimeout);timers=[];};
 const go=(href,ext)=>'<a class="go" href="'+href+'"'+(ext?' target="_blank" rel="noopener"':'')+' aria-label="open">'+ARR+'</a>';
 const IDS=CASES.map(c=>c[0]);
+/* Знак кейса: логотип из LOGO или буквы */
+const icoBg=(id,col)=>(LOGO[id]&&LOGO[id].bg)||col;
+const ico=(id,ic)=>LOGO[id]?'<svg class="lg" viewBox="0 0 48 48" fill="'+(LOGO[id].fg||'#fff')+'" aria-hidden="true">'+LOGO[id].svg+'</svg>':ic;
 const caseRows=()=>CASES.map(([id,cat,ic,col])=>[id,cat,ic,col,L.cs[id].w,L.cs[id].ws]);
 const footer=()=>`<footer>${L.foot} — <a href="${ME.tg}" target="_blank" rel="noopener">Telegram</a></footer>`;
 const look=()=>`<div class="look"><svg viewBox="0 0 14 14"><path d="M2 1l10 5-4 1.5L6.5 12z" fill="#b0b0b6"/></svg>${L.look}</div>`;
@@ -319,7 +322,7 @@ function work(){
     return '<a class="t wc" href="'+id+'" style="--i:'+n()+'"><div class="hd2"><div><h2>'+c.t+'</h2><p>'+c.s+'</p></div>'+
       '<span class="arr">'+ARR+'</span></div>'+(CIMG[id]
         ? '<div class="pv im">'+pic(CIMG[id],CIMG[id].pv||CIMG[id].cover,'','lazy')+'</div></a>'
-        : '<div class="pv"><span class="bg" style="background:'+col+'">'+ic+'</span><span class="sn">'+L.work.soon+'</span></div></a>');
+        : '<div class="pv"><span class="bg" style="background:'+icoBg(id,col)+'">'+ico(id,ic)+'</span><span class="sn">'+L.work.soon+'</span></div></a>');
   }).join('')}</div>
   ${footer()}`;
 }
@@ -408,7 +411,7 @@ function casePage(id){
   <article class="cs">${head}
     <div class="mt">${S.meta.map((m,k)=>c.meta[k]?'<div><span>'+m+'</span><b>'+c.meta[k]+'</b></div>':'').join('')}</div>
     ${c.p.map(p=>'<p class="bd">'+p+'</p>').join('')}
-    <div class="stg"><div class="mock"><span class="bg" style="background:${row[3]}">${row[2]}</span><span class="sn">${S.soon}</span></div></div>
+    <div class="stg"><div class="mock"><span class="bg" style="background:${icoBg(id,row[3])}">${ico(id,row[2])}</span><span class="sn">${S.soon}</span></div></div>
     <h2>${S.task}</h2>
     <p class="bd">${c.task}</p>
     <h2>${S.did}</h2>
@@ -522,7 +525,7 @@ function wireCases(){
     list=caseRows().filter(r=>f==='all'||r[1]===f);
     sel=Math.min(sel,list.length-1);
     rows.innerHTML=list.map((r,k)=>'<a class="row'+(k===sel?' sel':'')+'" href="'+r[0]+'" role="option" aria-selected="'+(k===sel)+'" style="--k:'+k+'" data-k="'+k+'">'+
-      '<span class="ri" style="background:'+r[3]+'">'+r[2]+'</span><span><b>'+r[4]+'</b><small>'+r[5]+'</small></span><span class="ar">'+ARR.replace('<svg','<svg width="16" height="16"')+'</span></a>').join('');
+      '<span class="ri" style="background:'+icoBg(r[0],r[3])+'">'+ico(r[0],r[2])+'</span><span><b>'+r[4]+'</b><small>'+r[5]+'</small></span><span class="ar">'+ARR.replace('<svg','<svg width="16" height="16"')+'</span></a>').join('');
     rows.querySelectorAll('.row').forEach(a=>a.addEventListener('mouseenter',()=>{sel=+a.dataset.k;mark();}));
   };
   const mark=(scroll)=>rows.querySelectorAll('.row').forEach((a,k)=>{a.classList.toggle('sel',k===sel);a.setAttribute('aria-selected',k===sel); if(scroll&&k===sel) a.scrollIntoView({block:'nearest'});});
@@ -604,7 +607,7 @@ function wirePlayer(){
   let k=0, playing=false, ptm;
   const show=j=>{
     k=(j+rows.length)%rows.length; const r=rows[k];
-    cov.style.background=r[3]; cov.setAttribute('href',r[0]); ab.textContent=r[2]; nm.textContent=r[4]; sb.textContent=r[5];
+    cov.style.background=icoBg(r[0],r[3]); cov.setAttribute('href',r[0]); ab.innerHTML=ico(r[0],r[2]); nm.textContent=r[4]; sb.textContent=r[5];
     cn.textContent=(k+1)+'/'+rows.length;
     cov.style.animation='none'; void cov.offsetWidth; cov.style.animation='';
   };
